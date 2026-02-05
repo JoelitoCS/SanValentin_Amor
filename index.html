@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Amor No Tiene Límites</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <video class="videoFondo" loop autoplay muted src="multimedia/coras.mp4"></video>
+    
+    <!-- Sección de la pregunta -->
+    <div class="pregunta-container" id="preguntaContainer">
+        <!-- Imagen de Rapunzel y Flynn -->
+        <img src="multimedia/RAPUNZEL.jpg" alt="Rapunzel y Flynn" class="imagen-pareja">
+        
+        <div class="bienvenida">
+            <h1 style="color: white;">¿Quieres ser mi Rapunzel y yo tu Flynn hasta la eternidad? 💜✨</h1>
+        </div>
+
+        <div class="botones-container" id="botonesContainer">
+            <button class="btn btn-si" id="btnSi">¡SÍ! 💕</button>
+            <button class="btn btn-no" id="btnNo">No</button>
+        </div>
+    </div>
+
+    <!-- Baúl de recuerdos -->
+    <div class="baul-container" id="baulContainer">
+        <div class="titulo-baul">
+            ❤️ Feliz San Valentín, eres mi todo❤️
+            <br>
+            <span style="font-size: 0.6em;">Algunos recuerdos para rememorar, te amo</span>
+        </div>
+
+        <div class="galeria-fotos">
+            <!-- Reemplaza con tus fotos -->
+            <div class="foto-item">
+                <img src="multimedia/IMG_0045.jpeg" alt="Recuerdo 1" class="foto-recuerdo">
+            </div>
+            <div class="foto-item">
+                <img src="multimedia/IMG_0470.jpeg" alt="Recuerdo 2" class="foto-recuerdo">
+            </div>
+            <div class="foto-item">
+                <img src="multimedia/IMG_9874.jpeg" alt="Recuerdo 3" class="foto-recuerdo">
+            </div>
+            <div class="foto-item">
+                <img src="multimedia/IMG_1104.jpeg" alt="Recuerdo 4" class="foto-recuerdo">
+            </div>
+            <div class="foto-item">
+                <img src="multimedia/daf27840-1fa6-47fe-84bc-2f7fb79f313b.jpeg" alt="Recuerdo 5" class="foto-recuerdo">
+            </div>
+            <div class="foto-item">
+                <img src="multimedia/FullSizeRender.jpeg" alt="Recuerdo 6" class="foto-recuerdo">
+            </div>
+            <div class="foto-item">
+                <img src="multimedia/IMG_1263.jpeg" alt="Recuerdo 7" class="foto-recuerdo">
+            </div>
+            <div class="foto-item">
+                <img src="multimedia/IMG_1654.jpeg" alt="Recuerdo 8" class="foto-recuerdo">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.getElementById('btnSi');
+        const botonesContainer = document.getElementById('botonesContainer');
+        const preguntaContainer = document.getElementById('preguntaContainer');
+        const baulContainer = document.getElementById('baulContainer');
+        let mensajeActivo = null;
+
+        // Función para mover el botón "No"
+        function moverBotonNo() {
+            const containerRect = botonesContainer.getBoundingClientRect();
+            const btnRect = btnNo.getBoundingClientRect();
+            
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+
+            // Mostrar mensaje
+            mostrarMensaje();
+        }
+
+        function mostrarMensaje() {
+            // Eliminar mensaje anterior si existe
+            if (mensajeActivo) {
+                mensajeActivo.remove();
+            }
+
+            // Crear nuevo mensaje
+            mensajeActivo = document.createElement('div');
+            mensajeActivo.className = 'mensaje-no';
+            mensajeActivo.textContent = '¡No acepto un NO por respuesta! 💕';
+            document.body.appendChild(mensajeActivo);
+
+            // Eliminar después de 2 segundos
+            setTimeout(() => {
+                if (mensajeActivo) {
+                    mensajeActivo.remove();
+                    mensajeActivo = null;
+                }
+            }, 2000);
+        }
+
+        // Evento hover en el botón "No"
+        btnNo.addEventListener('mouseenter', moverBotonNo);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moverBotonNo();
+        });
+
+        // Evento click en el botón "Sí"
+        btnSi.addEventListener('click', () => {
+            crearCorazones();
+            setTimeout(() => {
+                preguntaContainer.classList.add('hidden');
+                baulContainer.classList.add('active');
+                iniciarLluviaCorazones();
+            }, 1000);
+        });
+
+        // Crear efecto de corazones al hacer clic en Sí
+        function crearCorazones() {
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const corazon = document.createElement('div');
+                    corazon.className = 'corazon';
+                    corazon.textContent = '❤️';
+                    corazon.style.left = Math.random() * 100 + 'vw';
+                    corazon.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    corazon.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    document.body.appendChild(corazon);
+
+                    setTimeout(() => {
+                        corazon.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+        }
+
+        // Lluvia de corazones continua
+        function iniciarLluviaCorazones() {
+            setInterval(() => {
+                const corazon = document.createElement('div');
+                corazon.className = 'corazon';
+                corazon.textContent = ['💕', '💖', '💗', '💝', '❤️'][Math.floor(Math.random() * 5)];
+                corazon.style.left = Math.random() * 100 + 'vw';
+                corazon.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                corazon.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                document.body.appendChild(corazon);
+
+                setTimeout(() => {
+                    corazon.remove();
+                }, 6000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
